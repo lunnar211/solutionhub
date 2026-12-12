@@ -49,6 +49,7 @@ CSS = """/* SolutionHub — repair-manual / workshop-notebook design.
   --mono:ui-monospace,"SF Mono","DejaVu Sans Mono",Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{font-size:16px}
 body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.65}
 a{color:var(--accent);text-decoration:none}

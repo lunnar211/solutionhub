@@ -33,7 +33,7 @@ TOOLS = {
     "sah": ("Student Assignment Helper", "https://student-assignment-helper.vercel.app"),
 }
 # Deep links are per guide (g["tool_url"]); TOOLS holds the fallback homepage.
-BUILD_DATE = "2026-11-23"  # dateModified for pages rebuilt by this run
+BUILD_DATE = "2026-12-12"  # dateModified for pages rebuilt by this run
 
 CSS = """/* SolutionHub — repair-manual / workshop-notebook design.
    Single source of truth: this string in build.py generates assets/style.css.
@@ -132,6 +132,11 @@ h2.needs + ul li::before{content:"";position:absolute;left:2px;top:5px;width:14p
 .related{margin-top:28px}
 .related h2{font-size:1.15rem}
 .related ul{margin:8px 0 0}
+.toc{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--bg);padding:16px 20px;margin:24px 0}
+.toc h2{margin:0 0 8px;font-size:1.1rem}
+.toc ol{margin:0;padding-left:22px}
+.toc li{margin-bottom:4px}
+h2[id]{scroll-margin-top:84px}
 .breadcrumb{font-family:var(--mono);font-size:.82rem;color:var(--muted);margin-bottom:14px}
 .breadcrumb a{color:var(--muted)}
 footer.site{border-top:2px solid var(--ink);background:var(--bg);padding:28px 0;color:var(--muted);font-size:.92rem}
@@ -157,7 +162,7 @@ footer.site .fine{margin-top:18px}
   .tested{transform:none}
 }
 @media print{
-  header.site nav.main,.skip,.toolbox .btn,.prevnext,.guide-search{display:none}
+  header.site nav.main,.skip,.toolbox .btn,.prevnext,.guide-search,.toc{display:none}
   body{background:#fff}
   main{padding:0}
   a{color:var(--ink)}
@@ -298,6 +303,33 @@ def mark_steps(body):
     return body.replace("<h2>What you need</h2>",
                         '<h2 class="needs">What you need</h2>')
 
+def add_toc(body):
+    """Give every <h2> a stable anchor id and build an 'On this page'
+    contents list, so a reader can jump straight to the step they need
+    (the jump-links every big how-to site has). Pure HTML anchors:
+    works with JavaScript off, in print the list is hidden."""
+    seen, items = {}, []
+    def repl(m):
+        attrs, text = m.group(1), m.group(2)
+        plain = re.sub(r"\s+", " ", strip_tags(text)).strip()
+        # Step headings render as "<span>1</span> Title"; label them fully.
+        plain = re.sub(r"^(\d+) ", r"Step \1: ", plain)
+        slug = re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-") or "section"
+        base, i = slug, 2
+        while slug in seen:
+            slug = f"{base}-{i}"; i += 1
+        seen[slug] = True
+        items.append((slug, plain))
+        return f'<h2{attrs} id="{slug}">{text}</h2>'
+    body = re.sub(r"<h2([^>]*)>(.*?)</h2>", repl, body, flags=re.S)
+    if len(items) < 3:
+        return body, ""
+    lis = "".join(f'<li><a href="#{slug}">{esc(text)}</a></li>'
+                  for slug, text in items)
+    toc = (f'<nav class="toc" aria-label="On this page">'
+           f'<h2>On this page</h2><ol>{lis}</ol></nav>')
+    return body, toc
+
 def guide_page(g, guides):
     idx = guides.index(g)
     prev_g = guides[idx - 1] if idx > 0 else None
@@ -351,13 +383,15 @@ def guide_page(g, guides):
                'described here, tell us through the '
                '<a href="/contact.html">contact page</a> and the fix will be '
                'noted here with its date.</p></section>')
+    body_html, toc_html = add_toc(mark_steps(g["body"]))
     body = (f'<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; '
             f'<a href="/guides/">Guides</a> &rsaquo; {esc(g["category"])}</nav>'
             f'<h1>{esc(g["title"])}</h1>'
             f'{meta}'
             f'<p class="lede">{esc(g["description"])}</p>'
             f'{tested}'
-            f'{mark_steps(g["body"])}'
+            f'{toc_html}'
+            f'{body_html}'
             f'{tool_box}'
             f'{related_html}'
             f'{updates}'
@@ -387,7 +421,7 @@ hiss, videos to cut down, leads to find, emails to answer, a CV to write,
 an assignment to check, a link you are not sure about. No jargon, no hype,
 no paid tricks. Just the steps that work — each one tested against the real
 tool it recommends, with the test written on the page.</p>
-<p class="colophon">{n} guides &middot; tested Nov 2026 &middot; no accounts,
+<p class="colophon">{n} guides &middot; tested Nov&ndash;Dec 2026 &middot; no accounts,
 no tracking, no ads yet</p>
 </section>
 <section class="start-here">
@@ -399,6 +433,12 @@ do the steps, and you will know how the whole manual works.</p>
 </ol>
 </section>
 <h2>Contents, by problem</h2>
+<div class="guide-search">
+<label for="guide-search">Search the guides</label>
+<input id="guide-search" type="search" placeholder="Try &ldquo;PDF&rdquo;, &ldquo;CV&rdquo;, &ldquo;citation&rdquo;&hellip;" autocomplete="off">
+<p class="guide-count" id="guide-count" role="status">Showing {n} of {n} guides</p>
+</div>
+<p class="guide-empty" id="guide-empty" hidden>No guide matches that search — try a different word.</p>
 <p>Find your problem below and follow the steps. Every guide says what you
 need first, then the steps in order, then what it cannot do — because an
 honest limit saves you more time than a promise.</p>
@@ -417,7 +457,8 @@ we run ourselves —
 We never recommend a tool we have not used, and we say plainly when something
 does not work yet. Found a step that is wrong? Tell us on the
 <a href="/contact.html">contact page</a> — corrections are noted at the
-bottom of the guide.</p>"""
+bottom of the guide.</p>
+<script src="/assets/guides-search.js" defer></script>"""
 
 ABOUT_BODY = """<h1>About SolutionHub</h1>
 <p class="lede">SolutionHub is a small, independent how-to website. We write

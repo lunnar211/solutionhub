@@ -8,14 +8,14 @@ words, tested against the real tools they recommend.
 
 ## What this is
 
-A static website. No database, no auth, no login, no JavaScript framework.
+A static website. No database, no auth, no login, no JavaScript framework. The only JavaScript is a small same-origin search filter on the home and guides pages; every guide also has an "On this page" contents list of plain anchor links.
 Pages are generated from `build.py` + `guides_content.py` into plain HTML
 in the repo root, so any static host can serve it.
 
 ## Pages
 
 - Home (`index.html`, a manual cover + contents index) + Guides index (`guides/index.html`)
-- 12 original guides in `guides/` (700–1200 words each, with steps, tips, and FAQ)
+- 14 original guides in `guides/` (700–1200 words each, with steps, tips, and FAQ)
 - About, Contact, Privacy Policy, Terms of Use, Disclaimer
 - `sitemap.xml`, `robots.txt`, `ads.txt` (AdSense publisher verification line)
 - `404.html` + `vercel.json` (clean URLs, security headers) + `assets/og.png` (social share image)
@@ -42,6 +42,8 @@ imagery, no JavaScript.
 10. How to write a follow-up email that gets replies
 11. How to make a professional CV for free
 12. How to check if a link is safe before you click it
+13. How to check your assignment for AI writing before you submit it → Student Assignment Helper
+14. How to make APA, MLA and Chicago citations for free → Student Assignment Helper
 
 ## Honesty rules (kept in the guides)
 

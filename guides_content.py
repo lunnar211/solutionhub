@@ -1333,4 +1333,133 @@ this guide fixes — and it is why the reasons matter more than the number.</p>
 </div>
 """,
     },
+
+    {
+        "slug": "make-citations-free",
+        "title": "How to Make APA, MLA and Chicago Citations for Free",
+        "description": "Your teacher wants a reference list in one exact style, and every comma counts. Make correct APA, MLA or Chicago citations free in your browser, then check them like a marker would.",
+        "category": "Study",
+        "tool": "sah",
+        "published": "2026-12-12",
+        "modified": "2026-12-12",
+        "tool_url": "https://student-assignment-helper.vercel.app/citation-generator",
+        "tested_date": "11 Dec 2026",
+        "tested_tool": "Student Assignment Helper — Citation Generator",
+        "tested_result": "Built an APA 7th website citation live in the browser: reference entry plus the in-text citation, ready to copy. The other style and source combinations were checked against the same rules before the tool went live.",
+        "tested_limit": "The generator formats what you type; it cannot check that the author, date or title you typed is correct, and it covers websites, books and journal articles only.",
+        "related": ["check-assignment-for-ai", "professional-cv-free", "follow-up-email-replies"],
+        "body": """
+<p>Every student knows this moment. The assignment is finished, the argument
+is done, and then the last page stops you: a reference list, in APA or MLA
+or Chicago, with the year in brackets here and the title in italics there.
+Get the punctuation wrong and it looks careless. Copy a citation from a
+random website and it may be in the wrong style, or for a different edition,
+or simply made up. Markers notice, because a tidy reference list is the
+easiest part of the assignment to check.</p>
+<p>This guide shows you how to make a correct citation in about a minute,
+free, with no account. You type the details of your source once, choose the
+style your teacher asked for, and copy two things: the full reference for
+the list at the end, and the short in-text citation that goes inside your
+paragraph. Then you check both once, the way a marker would.</p>
+<h2>What you need</h2>
+<ul>
+<li>The source itself open in front of you: the web page, book or journal
+article you actually used.</li>
+<li>The style your teacher or school asked for: APA 7th, MLA 9th or
+Chicago 17th. If nobody said, ask, or check the assignment sheet. Guessing
+the style is the most common citation mistake of all.</li>
+<li>Two minutes per source. No account, nothing to install, and nothing you
+type is sent anywhere: the generator runs in your own browser.</li>
+</ul>
+<h2>Step 1: Open the free citation generator</h2>
+<p>Open the Citation Generator on the Student Assignment Helper site. You
+will see three choices at the top: the style, and whether your source is a
+website, a book or a journal article. Pick those first, because the form
+changes to ask only for the details that style needs. A website asks for
+the page author, date, page title and site name. A book asks for the
+author, year, title and publisher. A journal article asks for the authors,
+year, article title, journal name and volume.</p>
+<h2>Step 2: Copy the details from the source, do not type from memory</h2>
+<p>This is where citations go wrong. Do not type the author name or the
+date from memory; copy them from the page or the book cover while you look
+at them. Check the spelling of every name letter by letter. For a web page
+with no named author, use the organisation that published it, such as the
+university or the company. For a page with no date, leave the date honest
+rather than inventing one: APA uses "n.d." for no date, and the generator
+handles that for you. A made-up date is worse than a missing one, because
+a marker who clicks the link will find the truth in seconds.</p>
+<h2>Step 3: Generate, then copy both citations</h2>
+<p>Press generate and you get two results. The first is the full reference:
+the long entry for the reference list or bibliography at the end of your
+assignment. The second is the in-text citation: the short form, like
+(Karki, 2026), that goes in brackets inside the paragraph where you used
+the source. You need both, every time. A reference list entry with no
+in-text citation looks like padding, and an in-text citation with no
+reference entry looks like a source you never read. Copy each one with its
+copy button, or download the reference as a text file if you are building
+the list source by source.</p>
+<h2>Step 4: Check it like a marker</h2>
+<p>Read the result once against the source. Is the author name spelled the
+same way? Is the year right? Does the title match the page, word for word?
+Then check the shape: in APA the year sits in brackets after the author;
+in MLA the year comes near the end; in Chicago the punctuation is
+different again. If the shape looks wrong, you probably picked the wrong
+style or the wrong source type. Fix the choice and generate again rather
+than editing the punctuation by hand. Hand edits are how one citation ends
+up in APA and the next in MLA.</p>
+<h2>Step 5: Put the list in order and keep it consistent</h2>
+<p>When every source is done, arrange the reference list the way your style
+asks. APA and MLA both list references alphabetically by the first author's
+surname. Use the same style for every entry, the same font size as the
+rest of the assignment, and a hanging indent if your school asks for one:
+first line at the margin, the rest indented. Finally, count. Every in-text
+citation should have one reference entry, and every reference entry should
+be cited at least once in the text. The two counts matching is the quickest
+sign of a finished assignment.</p>
+<h2>What this cannot do</h2>
+<p>A generator formats; it does not verify. If you type the wrong author or
+the wrong year, it will format the wrong details beautifully. It also
+covers only three source types: websites, books and journal articles. A
+video, a podcast, a court case or a personal interview follows different
+rules, and you should look those up in your style guide instead of forcing
+them into the website form. And it cannot choose the style for you. If your
+school uses a house style of its own, follow that sheet over any generator,
+including this one.</p>
+<h2>Tips for a clean reference list</h2>
+<ul>
+<li><strong>Cite as you write, not at the end.</strong> Making the citation
+while the source is open takes a minute. Rebuilding it a week later from
+memory takes ten, and introduces errors.</li>
+<li><strong>One style, whole document.</strong> Mixing APA in-text citations
+with an MLA reference list is the fastest way to lose easy marks.</li>
+<li><strong>Keep the link working.</strong> For web sources, paste the
+address from your browser rather than retyping it, then click it once to
+prove it opens.</li>
+<li><strong>Quote rarely, paraphrase honestly.</strong> A citation does not
+make copied text yours. Put exact words in quotation marks, and put the
+rest in your own words, with the citation either way.</li>
+</ul>
+<p class="see-also"><strong>Related guides:</strong> <a href="/guides/check-assignment-for-ai.html">How to Check Your Assignment for AI Writing Before You Submit It</a> &middot; <a href="/guides/professional-cv-free.html">How to Make a Professional CV for Free</a> &middot; <a href="/guides/follow-up-email-replies.html">How to Write a Follow-Up Email That Gets Replies</a></p>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<h3>Which style should I use, APA, MLA or Chicago?</h3>
+<p>The one your teacher asked for. APA is common in science, psychology and
+education; MLA in literature and languages; Chicago in history and some
+social sciences. If the assignment sheet does not say, ask before you
+submit, not after.</p>
+<h3>What if a web page has no author and no date?</h3>
+<p>Use the organisation that runs the site as the author, and let the
+generator mark the date as no date. Never invent an author or a year to
+make the citation look complete.</p>
+<h3>Is the citation generator really free?</h3>
+<p>Yes. It runs in your browser with no account and no sign-up, and nothing
+you type is sent to a server. Generate as many citations as your assignment
+needs.</p>
+<h3>Can I trust the result without checking it?</h3>
+<p>Trust the punctuation, check the details. The format follows APA 7th,
+MLA 9th and Chicago 17th rules, but the names, dates and titles are only
+as correct as what you typed.</p>
+</div>
+""",
+    },
 ]

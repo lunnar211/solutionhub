@@ -1,7 +1,7 @@
-/* SolutionHub — guides index search/filter.
+/* SolutionHub — home + guides index search/filter.
    Plain client-side filter, no backend, no third-party code.
    Matches each guide on its title + description, hides empty groups,
-   and keeps a "Showing X of 12 guides" count. Works with JS off too:
+   and keeps a "Showing X of N guides" count. Works with JS off too:
    without this file every guide simply stays visible. */
 (function () {
   var input = document.getElementById("guide-search");

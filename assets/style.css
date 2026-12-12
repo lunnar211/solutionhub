@@ -95,6 +95,11 @@ h2.needs + ul li::before{content:"";position:absolute;left:2px;top:5px;width:14p
 .related{margin-top:28px}
 .related h2{font-size:1.15rem}
 .related ul{margin:8px 0 0}
+.toc{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--bg);padding:16px 20px;margin:24px 0}
+.toc h2{margin:0 0 8px;font-size:1.1rem}
+.toc ol{margin:0;padding-left:22px}
+.toc li{margin-bottom:4px}
+h2[id]{scroll-margin-top:84px}
 .breadcrumb{font-family:var(--mono);font-size:.82rem;color:var(--muted);margin-bottom:14px}
 .breadcrumb a{color:var(--muted)}
 footer.site{border-top:2px solid var(--ink);background:var(--bg);padding:28px 0;color:var(--muted);font-size:.92rem}
@@ -120,7 +125,7 @@ footer.site .fine{margin-top:18px}
   .tested{transform:none}
 }
 @media print{
-  header.site nav.main,.skip,.toolbox .btn,.prevnext,.guide-search{display:none}
+  header.site nav.main,.skip,.toolbox .btn,.prevnext,.guide-search,.toc{display:none}
   body{background:#fff}
   main{padding:0}
   a{color:var(--ink)}
